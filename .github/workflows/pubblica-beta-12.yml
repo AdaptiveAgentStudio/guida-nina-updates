@@ -1,0 +1,43 @@
+name: Guida NINA · Pubblica beta.12
+on:
+  push:
+    branches: ['ota/v0.1.0-beta.12']
+permissions:
+  contents: write
+concurrency: pubblicazione-guida-nina-beta-12
+jobs:
+  pubblica:
+    if: github.repository == 'AdaptiveAgentStudio/guida-nina-updates'
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - name: Verifica l'eseguibile Windows e pubblica il solo installer
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $name = 'GuidaNinaBeta_Diagnostica.exe'
+          $repo = 'AdaptiveAgentStudio/guida-nina-updates'
+          $tag = 'v0.1.0-beta.12'
+          $expected = 'af32acf1824951a3c235b82f6ccb2e71ec4de4c7b43919f160a14f74fc7e51f9'
+          $headers = @{ 'Accept'='application/vnd.github+json'; 'User-Agent'='GuidaNinaBeta-release'; 'Authorization'="Bearer $env:GH_TOKEN" }
+          $base = "https://api.github.com/repos/$repo"
+          $main = Invoke-RestMethod -Headers $headers -Uri "$base/branches/main"
+          if ($main.commit.sha -cne 'd93a5e19a34241245c9db967e0106441e81f25b8') { throw 'Il ramo pubblico è cambiato.' }
+          $blob = Invoke-RestMethod -Headers $headers -Uri "$base/git/blobs/59e053b47b4907655b11ea8a97df5cb1ed6980d8"
+          if ($blob.encoding -cne 'base64' -or $blob.size -ne 464896) { throw 'Formato o dimensione errati.' }
+          $file = Join-Path $env:RUNNER_TEMP $name
+          [IO.File]::WriteAllBytes($file, [Convert]::FromBase64String($blob.content))
+          if ((Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected) { throw 'SHA-256 diverso dalla build verificata.' }
+          $info = [Diagnostics.FileVersionInfo]::GetVersionInfo($file)
+          if ($info.ProductVersion.Split('+')[0] -cne $tag.Substring(1) -or $info.FileVersion -cne '0.1.0.12') { throw 'Versione errata.' }
+          $prior = Invoke-RestMethod -Headers $headers -Uri "$base/releases/tags/$tag" -SkipHttpErrorCheck -StatusCodeVariable code
+          if ($code -ne 404) { throw "La versione potrebbe essere già disponibile. HTTP $code" }
+          gh release create $tag $file --repo $repo --target main --prerelease --latest=false --title 'Guida NINA Beta 0.1.0-beta.12' --notes 'Rientro in Home confermato da due aggiornamenti distinti della montatura. Le sequenze R4 verificano la chiusura del coperchio, un’ora di attesa e la Home prima di scollegare e spegnere. Diagnostica della cupola e dei campioni PHD2 saturi. In Imaging → Guida NINA Beta seleziona Verifica aggiornamenti e riavvia N.I.N.A. quando richiesto. Le sequenze R4 si caricano separatamente.'
+          if ($LASTEXITCODE -ne 0) { throw 'Pubblicazione non riuscita.' }
+          $release = Invoke-RestMethod -Headers $headers -Uri "$base/releases/tags/$tag"
+          $assets = @($release.assets)
+          if ($release.draft -or !$release.prerelease -or $assets.Count -ne 1 -or $assets[0].name -cne $name -or $assets[0].digest -cne "sha256:$expected") { throw 'Controllare gli allegati pubblici.' }
+          if ($assets[0].browser_download_url -cne "https://github.com/$repo/releases/download/$tag/$name") { throw 'URL di aggiornamento inatteso.' }
+          Write-Host "Controllo del canale riuscito. $tag SHA-256 $expected"
