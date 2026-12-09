@@ -34,7 +34,7 @@ jobs:
           if ($info.ProductVersion.Split('+')[0] -cne $tag.Substring(1) -or $info.FileVersion -cne '0.1.0.12') { throw 'Versione errata.' }
           $prior = Invoke-RestMethod -Headers $headers -Uri "$base/releases/tags/$tag" -SkipHttpErrorCheck -StatusCodeVariable code
           if ($code -ne 404) { throw "La versione potrebbe essere già disponibile. HTTP $code" }
-          gh release create $tag $file --repo $repo --target main --prerelease --latest=false --title 'Guida NINA Beta 0.1.0-beta.12' --notes 'Rientro in Home confermato da due aggiornamenti distinti della montatura. Le sequenze R4 verificano la chiusura del coperchio, un’ora di attesa e la Home prima di scollegare e spegnere. Diagnostica della cupola e dei campioni PHD2 saturi. In Imaging → Guida NINA Beta seleziona Verifica aggiornamenti e riavvia N.I.N.A. quando richiesto. Le sequenze R4 si caricano separatamente.'
+          gh release create $tag $file --repo $repo --target main --prerelease --latest=false --title 'Guida NINA Beta 0.1.0-beta.12' --notes 'Rientro in Home confermato da due aggiornamenti distinti della montatura. Le sequenze R4 verificano la chiusura del coperchio, sessanta minuti di attesa e la Home prima di scollegare e spegnere. Diagnostica della cupola e dei campioni PHD2 saturi. In Imaging → Guida NINA Beta seleziona Verifica aggiornamenti e riavvia N.I.N.A. quando richiesto. Le sequenze R4 si caricano separatamente.'
           if ($LASTEXITCODE -ne 0) { throw 'Pubblicazione non riuscita.' }
           $release = Invoke-RestMethod -Headers $headers -Uri "$base/releases/tags/$tag"
           $assets = @($release.assets)
