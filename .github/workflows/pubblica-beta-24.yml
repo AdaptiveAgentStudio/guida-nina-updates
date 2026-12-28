@@ -34,7 +34,7 @@ jobs:
           if ($info.ProductVersion.Split('+')[0] -cne $tag.Substring(1) -or $info.FileVersion -cne '0.1.0.24') { throw 'Versione errata.' }
           $prior = Invoke-RestMethod -Headers $headers -Uri "$base/releases/tags/$tag" -SkipHttpErrorCheck -StatusCodeVariable code
           if ($code -ne 404) { throw "La versione potrebbe essere già disponibile. HTTP $code" }
-          gh release create $tag $file --repo $repo --target main --prerelease --latest=false --title 'Guida NINA Beta 0.1.0-beta.24' --notes 'Beta per N.I.N.A. 3.2. La calibrazione automatica ripete le letture iniziali se il riferimento è instabile. Recupero multistella sul campo originale e pausa senza impulsi in attesa di conferma. Confronto delle esposizioni di guida, verifica della guida attiva su richiesta prima della posa e riepilogo separato per l’ultimo avvio. Rimangono attive le protezioni della sequenza. Aggiornare e riavviare fuori sequenza. Sorvegliare il primo avvio reale.'
+          gh release create $tag $file --repo $repo --target main --prerelease --latest=false --title 'Guida NINA Beta 0.1.0-beta.24' --notes 'Beta per N.I.N.A. 3.2. La calibrazione automatica ripete le letture iniziali se il riferimento è instabile. Recupero multistella sul campo originale e pausa senza impulsi in attesa di conferma. Confronto delle esposizioni di guida, verifica della guida attiva su richiesta prima della posa e riepilogo separato per ogni avvio. Rimangono attive le protezioni della sequenza. Aggiornare e riavviare fuori sequenza. Sorvegliare il primo avvio reale.'
           if ($LASTEXITCODE -ne 0) { throw 'Pubblicazione non riuscita.' }
           $release = Invoke-RestMethod -Headers $headers -Uri "$base/releases/tags/$tag"
           $assets = @($release.assets)
