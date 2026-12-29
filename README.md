@@ -2,15 +2,21 @@
 
 Guida integrata per N.I.N.A. 3.2 x64 su Windows. **Sideral Guide** è il nome da scegliere in Attrezzatura. Il pannello in Imaging si chiama **Sideral Bridge Beta**.
 
-[Scarica Sideral Bridge Beta 0.2.0-beta.3](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.3/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.3) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
+[Scarica Sideral Bridge Beta 0.2.0-beta.4](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.4/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.4) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
 
-L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.3. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
+L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.4. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
 
-## Novità della beta.3
+## Profilo e guida nella beta.4
 
-Con il dither su due assi Sideral Guide verifica il rientro in DEC dopo un’inversione. L’attesa può aumentare, entro il tempo massimo già impostato.
+Apri **Profilo → Verifica profilo** per controllare i valori sullo schermo senza salvare né inviare impulsi. Per salvare modifiche scollega Sideral Guide e premi **Salva profilo**. Le modifiche si applicano alla prossima connessione al profilo attivo.
 
-Con **Prepara guida in sequenza** puoi attivare **Compensa la deriva sulle LIGHT**. È una funzione sperimentale, disattivata nei modelli precedenti. Richiede guida multistella, DEC Auto, dither su due assi e un profilo autorizzato per questa sequenza. Prevedi almeno tre coppie di LIGHT uguali e due dither non paralleli fra le coppie. Il motore verifica scala e orientamento delle camere prima di spostare gradualmente il riferimento. Dopo il flip riparte dalla raccolta delle misure.
+In **Dither e pose lunghe** puoi mantenere ampiezza e assi di N.I.N.A. oppure specificarli per Sideral Guide. Per la frequenza nel sequenziatore avanzato inserisci **Sideral Guide · Dither da profilo** al posto del trigger nativo. Il valore iniziale è 2 LIGHT, da 1 a 100 per personalizzare, 0 per disattivare il trigger Sideral. Le sequenze con il trigger nativo e quelle semplici conservano la propria frequenza.
+
+In **Prepara guida in sequenza** le richieste di deriva e recupero DEC valgono se il profilo indica **Da sequenza**. Le eccezioni in **Personalizza solo questa sequenza** prevalgono sul profilo per una sola esecuzione. La preparazione controlla i valori prima di abilitare la guida.
+
+La compensazione della deriva sulle LIGHT è sperimentale. Richiede una sequenza autorizzata, almeno tre stelle di guida, DEC automatica e dither su due assi. Per le prime prove usa tre coppie di LIGHT uguali e due dither non paralleli. Dopo il flip riparte la raccolta delle misure.
+
+Il recupero automatico del gioco DEC richiede una calibrazione recente e una risposta insufficiente dopo una vera inversione. Se usi il recupero manuale e vuoi passare alla modalità automatica, azzera prima il valore manuale. Evita di sommare le compensazioni. Durante il dither resta la verifica del rientro della beta.3.
 
 ## Avvio dal sequenziatore semplice
 
