@@ -2,9 +2,15 @@
 
 Guida integrata per N.I.N.A. 3.2 x64 su Windows. **Sideral Guide** è il nome da scegliere in Attrezzatura. Il pannello in Imaging si chiama **Sideral Bridge Beta**.
 
-[Scarica Sideral Bridge Beta 0.2.0-beta.1](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.1/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.1) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
+[Scarica Sideral Bridge Beta 0.2.0-beta.2](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.2/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.2) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
 
-L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.1. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
+L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.2. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
+
+## Avvio dal sequenziatore semplice
+
+Connetti Sideral Guide e la montatura. A guida ferma scegli **Guida → Avvio automatico da N.I.N.A. → Autorizza profilo e dispositivi**. Attiva l’autoguida sul soggetto. Il consenso è facoltativo, locale e valido solo per la combinazione salvata. La ricalibrazione segue il profilo. Con **Revoca** annulli il consenso e fermi la guida eventualmente avviata con questo metodo.
+
+Nell’editor avanzato puoi usare lo stesso avvio standard dopo il centraggio. L’istruzione esplicita di preparazione, quando usata prima dell’avvio, ha la precedenza.
 
 ## Crea un modello nel sequenziatore avanzato
 
@@ -14,11 +20,19 @@ Nel pannello **Notte** trovi le indicazioni per l'editor. Cerca la categoria **G
 | --- | --- | --- |
 | Dopo la connessione | Prepara guida in sequenza | Conferma il profilo e l'eventuale autorizzazione alla ricalibrazione per questa esecuzione. |
 | Dopo il centraggio | Verifica sul campo | Diagnostica facoltativa, con una ripetizione se resta tempo. Inserisci un secondo centraggio dopo la prova. |
+| Dopo la preparazione, a guida ferma | Imposta parametri di guida | Facoltativo. Scegli aggressività e movimento minimo AR e DEC per la sola sequenza o ripristina il profilo. |
 | A guida ferma | Calibra e avvia guida | Scegli Automatica intelligente, Rapida, Completa, Avanzata o Dopo il flip. |
-| Prima delle pose | Attendi guida stabile | Imposta misure consecutive e attesa massima. Riprendi la guida dopo le sospensioni con i comandi nativi. |
+| Prima delle pose | Attendi guida stabile | Imposta misure consecutive e attesa massima. Per un limite RMS facoltativo usa almeno tre misure. Zero disattiva il limite. Riprendi la guida dopo le sospensioni con i comandi nativi. |
 | Dopo le pose | Verifica ripresa e calibrazione | Lascia disattivata la richiesta di stabilità per il solo rapporto. |
+| Alla chiusura | Ferma e disabilita guida | Termina la guida e disabilita gli impulsi. Per una pausa usa lo stop normale. |
 
 Completa il modello con le istruzioni native per pose, dither, autofocus, flip e fermata. Adatta sempre rientro e protezioni alle caratteristiche della postazione. Non rimuovere i controlli di sicurezza per forzare l'avvio. Un test facoltativo saltato permette di proseguire. Una guida priva di calibrazione valida o un arresto di sicurezza richiedono un controllo.
+
+## Controlli della guida
+
+Un’interruzione ottica breve può recuperare sullo stesso campo. Dopo una perdita persistente durante guida automatica stabilizzata, il recupero è possibile solo con un nuovo flip verificato, autorizzazione alla ricalibrazione e un nuovo avvio. Rimangono attive le protezioni della postazione e della montatura.
+
+La misura di spostamento tra LIGHT usa la camera principale ed esclude le coppie separate da dither, flip o arresto. È una misura diagnostica. Il rapporto esclude dal riepilogo RMS le pose con copertura insufficiente.
 
 ## Funzioni assistite
 
