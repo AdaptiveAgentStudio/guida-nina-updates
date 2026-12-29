@@ -1,13 +1,13 @@
 [
   {
-    "tag_name": "v0.2.0-beta.1",
+    "tag_name": "v0.2.0-beta.2",
     "prerelease": true,
     "draft": false,
     "assets": [
       {
         "name": "GuidaNinaBeta_Diagnostica.exe",
-        "browser_download_url": "https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.1/GuidaNinaBeta_Diagnostica.exe",
-        "digest": "sha256:8621893e2197e572d8c1314dea9593dac95fc41329c785e44381985606d5da5a"
+        "browser_download_url": "https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.2/GuidaNinaBeta_Diagnostica.exe",
+        "digest": "sha256:0e5117428470d3d11e8ad7e35580decb53e0f7775ee8e761bfd0d50c1df96c77"
       }
     ]
   }
