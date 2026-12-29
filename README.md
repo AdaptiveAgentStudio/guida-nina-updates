@@ -2,9 +2,15 @@
 
 Guida integrata per N.I.N.A. 3.2 x64 su Windows. **Sideral Guide** è il nome da scegliere in Attrezzatura. Il pannello in Imaging si chiama **Sideral Bridge Beta**.
 
-[Scarica Sideral Bridge Beta 0.2.0-beta.2](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.2/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.2) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
+[Scarica Sideral Bridge Beta 0.2.0-beta.3](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.3/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.3) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
 
-L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.2. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
+L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.3. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
+
+## Novità della beta.3
+
+Con il dither su due assi Sideral Guide verifica il rientro in DEC dopo un’inversione. L’attesa può aumentare, entro il tempo massimo già impostato.
+
+Con **Prepara guida in sequenza** puoi attivare **Compensa la deriva sulle LIGHT**. È una funzione sperimentale, disattivata nei modelli precedenti. Richiede guida multistella, DEC Auto, dither su due assi e un profilo autorizzato per questa sequenza. Prevedi almeno tre coppie di LIGHT uguali e due dither non paralleli fra le coppie. Il motore verifica scala e orientamento delle camere prima di spostare gradualmente il riferimento. Dopo il flip riparte dalla raccolta delle misure.
 
 ## Avvio dal sequenziatore semplice
 
@@ -32,7 +38,7 @@ Completa il modello con le istruzioni native per pose, dither, autofocus, flip e
 
 Un’interruzione ottica breve può recuperare sullo stesso campo. Dopo una perdita persistente durante guida automatica stabilizzata, il recupero è possibile solo con un nuovo flip verificato, autorizzazione alla ricalibrazione e un nuovo avvio. Rimangono attive le protezioni della postazione e della montatura.
 
-La misura di spostamento tra LIGHT usa la camera principale ed esclude le coppie separate da dither, flip o arresto. È una misura diagnostica. Il rapporto esclude dal riepilogo RMS le pose con copertura insufficiente.
+La misura di spostamento tra LIGHT usa la camera principale ed esclude le coppie separate da dither, flip o arresto. La diagnostica resta disponibile con la compensazione disattivata. Il rapporto esclude dal riepilogo RMS le pose con copertura insufficiente.
 
 ## Funzioni assistite
 
