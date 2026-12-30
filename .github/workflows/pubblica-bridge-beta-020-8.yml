@@ -1,0 +1,43 @@
+name: Sideral Bridge · Pubblica 0.2.0-beta.8
+on:
+  push:
+    branches: ['ota/v0.2.0-beta.8']
+permissions:
+  contents: write
+concurrency: pubblicazione-sideral-bridge-beta-020-8
+jobs:
+  pubblica:
+    if: github.repository == 'AdaptiveAgentStudio/guida-nina-updates'
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - name: Verifica l'eseguibile Windows e pubblica il solo installer
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $name = 'GuidaNinaBeta_Diagnostica.exe'
+          $repo = 'AdaptiveAgentStudio/guida-nina-updates'
+          $tag = 'v0.2.0-beta.8'
+          $expected = '247f974ba7746cf75ac8a7abbdceaa279dac7e582d3d49517d93da32c1891f95'
+          $headers = @{ 'Accept'='application/vnd.github+json'; 'User-Agent'='GuidaNinaBeta-release'; 'Authorization'="Bearer $env:GH_TOKEN" }
+          $base = "https://api.github.com/repos/$repo"
+          $main = Invoke-RestMethod -Headers $headers -Uri "$base/branches/main"
+          if ($main.commit.sha -cne '9dffc822e26f4dd348bb42fbc6ee12e993936208') { throw 'Il ramo pubblico è cambiato.' }
+          $blob = Invoke-RestMethod -Headers $headers -Uri "$base/git/blobs/ad740fc4b3cf92c9072553d4cb32142a29d061a8"
+          if ($blob.encoding -cne 'base64' -or $blob.size -ne 2065920) { throw 'Formato o dimensione errati.' }
+          $file = Join-Path $env:RUNNER_TEMP $name
+          [IO.File]::WriteAllBytes($file, [Convert]::FromBase64String($blob.content))
+          if ((Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected) { throw 'SHA-256 diverso dalla build verificata.' }
+          $info = [Diagnostics.FileVersionInfo]::GetVersionInfo($file)
+          if ($info.ProductVersion.Split('+')[0] -cne $tag.Substring(1) -or $info.FileVersion -cne '0.2.0.8') { throw 'Versione errata.' }
+          $prior = Invoke-RestMethod -Headers $headers -Uri "$base/releases/tags/$tag" -SkipHttpErrorCheck -StatusCodeVariable code
+          if ($code -ne 404) { throw "La versione potrebbe essere già disponibile. HTTP $code" }
+          gh release create $tag $file --repo $repo --target main --prerelease --latest=false --title 'Sideral Bridge Beta 0.2.0-beta.8' --notes 'Sideral Bridge Beta per N.I.N.A. 3.2 x64. Risolto il problema Unknown Instruction sulle LIGHT adattive ripetute. Ogni posa carica una copia indipendente del binning. Aggiorna a sequenza ferma, riavvia N.I.N.A. e riapri il JSON originale se erano apparse istruzioni sconosciute. Evita di sovrascrivere il file originale con la copia danneggiata. Nessuna modifica alle durate, alle protezioni o ai parametri della guida.'
+          if ($LASTEXITCODE -ne 0) { throw 'Pubblicazione non riuscita.' }
+          $release = Invoke-RestMethod -Headers $headers -Uri "$base/releases/tags/$tag"
+          $assets = @($release.assets)
+          if ($release.draft -or !$release.prerelease -or $assets.Count -ne 1 -or $assets[0].name -cne $name -or $assets[0].digest -cne "sha256:$expected") { throw 'Controllare gli allegati pubblici.' }
+          if ($assets[0].browser_download_url -cne "https://github.com/$repo/releases/download/$tag/$name") { throw 'URL di aggiornamento inatteso.' }
+          Write-Host "Controllo del canale riuscito. $tag SHA-256 $expected"
