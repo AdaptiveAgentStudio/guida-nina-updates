@@ -2,11 +2,21 @@
 
 Guida integrata per N.I.N.A. 3.2 x64 su Windows. **Sideral Guide** è il nome da scegliere in Attrezzatura. Il pannello in Imaging si chiama **Sideral Bridge Beta**.
 
-[Scarica Sideral Bridge Beta 0.2.0-beta.4](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.4/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.4) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
+[Scarica Sideral Bridge Beta 0.2.0-beta.5](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.5/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.5) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
 
-L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.4. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
+L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.5. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
 
-## Profilo e guida nella beta.4
+## Meridiano e qualità nella beta.5
+
+Nel sequenziatore avanzato usa **Sideral Guide · Flip con margine** in sostituzione del trigger di flip standard. Inserisci un solo flip per gruppo di riprese. Riserva almeno due minuti prima del transito e conserva pause più lunghe. N.I.N.A. attende il momento della manovra secondo il profilo. La montatura mantiene i suoi limiti. Controlla il primo cambio lato e la ripartenza della guida.
+
+La deriva conserva le misure valide dopo una pausa di autofocus fino a dieci minuti quando guida e campo risultano continui. Restano le verifiche sulla direzione, sulla durata delle misure e sul percorso massimo. Dopo un flip la stima riparte.
+
+Per la produzione puoi scegliere **Sideral Guide · LIGHT 600 s adattiva**. Richiede Sideral Guide attiva e tre misure stabili dopo i trigger. Due pose lunghe con stelle allungate nella stessa direzione possono ridurre la durata a 300 s finché la forma torna regolare. Se mancano misure recenti, riparte da 600 s. Le istruzioni standard restano a durata fissa.
+
+SHA-256 del pacchetto verificato · 186ba81d7c134c8e04f67d21c48e0c930a6b0701604e26726e31a0b3837d023c
+
+## Profilo e guida
 
 Apri **Profilo → Verifica profilo** per controllare i valori sullo schermo senza salvare né inviare impulsi. Per salvare modifiche scollega Sideral Guide e premi **Salva profilo**. Le modifiche si applicano alla prossima connessione al profilo attivo.
 
@@ -38,7 +48,7 @@ Nel pannello **Notte** trovi le indicazioni per l'editor. Cerca la categoria **G
 | Dopo le pose | Verifica ripresa e calibrazione | Lascia disattivata la richiesta di stabilità per il solo rapporto. |
 | Alla chiusura | Ferma e disabilita guida | Termina la guida e disabilita gli impulsi. Per una pausa usa lo stop normale. |
 
-Completa il modello con le istruzioni native per pose, dither, autofocus, flip e fermata. Adatta sempre rientro e protezioni alle caratteristiche della postazione. Non rimuovere i controlli di sicurezza per forzare l'avvio. Un test facoltativo saltato permette di proseguire. Una guida priva di calibrazione valida o un arresto di sicurezza richiedono un controllo.
+Completa il modello con le istruzioni di acquisizione, dither, autofocus, flip e fermata. Evita trigger duplicati. Adatta sempre rientro e protezioni alle caratteristiche della postazione. Non rimuovere i controlli di sicurezza per forzare l'avvio. Un test facoltativo saltato permette di proseguire. Una guida priva di calibrazione valida o un arresto di sicurezza richiedono un controllo.
 
 ## Controlli della guida
 
