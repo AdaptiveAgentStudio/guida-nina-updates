@@ -2,11 +2,17 @@
 
 Guida integrata per N.I.N.A. 3.2 x64 su Windows. **Sideral Guide** è il nome da scegliere in Attrezzatura. Il pannello in Imaging si chiama **Sideral Bridge Beta**.
 
-[Scarica Sideral Bridge Beta 0.2.0-beta.5](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.5/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.5) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
+[Scarica Sideral Bridge Beta 0.2.0-beta.6](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.6/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.6) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
 
-L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.5. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
+L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.6. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
 
-## Meridiano e qualità nella beta.5
+## Assestamento automatico nella beta.6
+
+In **Profilo → Assestamento** imposta tolleranza in pixel guida, durata e timeout. I valori iniziali sono 0,5 px, 5 s e 90 s. Le impostazioni esistenti rimangono attive. Per le pose a durata fissa nel sequenziatore avanzato usa **Sideral Guide · LIGHT dopo assestamento**. Per la produzione puoi anche usare **LIGHT 600 s adattiva**. Le LIGHT standard di una sequenza già salvata mantengono il comportamento precedente.
+
+Le due istruzioni Sideral verificano la stabilità dopo i trigger di fuoco, flip e dither. Una misura fuori soglia o un movimento azzera il conteggio. L’autofocus segnalato a N.I.N.A. blocca il dither e le LIGHT Sideral. Restano attive le correzioni della guida. Dopo il successo servono almeno 10 secondi consecutivi in tolleranza. Se non arriva la conferma, ripeti l’autofocus. Usa una sequenza senza operazioni di ripresa in parallelo e controlla il primo avvio.
+
+## Meridiano e qualità
 
 Nel sequenziatore avanzato usa **Sideral Guide · Flip con margine** in sostituzione del trigger di flip standard. Inserisci un solo flip per gruppo di riprese. Riserva almeno due minuti prima del transito e conserva pause più lunghe. N.I.N.A. attende il momento della manovra secondo il profilo. La montatura mantiene i suoi limiti. Controlla il primo cambio lato e la ripartenza della guida.
 
@@ -14,7 +20,7 @@ La deriva conserva le misure valide dopo una pausa di autofocus fino a dieci min
 
 Per la produzione puoi scegliere **Sideral Guide · LIGHT 600 s adattiva**. Richiede Sideral Guide attiva e tre misure stabili dopo i trigger. Due pose lunghe con stelle allungate nella stessa direzione possono ridurre la durata a 300 s finché la forma torna regolare. Se mancano misure recenti, riparte da 600 s. Le istruzioni standard restano a durata fissa.
 
-SHA-256 del pacchetto verificato · 186ba81d7c134c8e04f67d21c48e0c930a6b0701604e26726e31a0b3837d023c
+SHA-256 del pacchetto verificato · 5398c82dc21a84eaf82f93817348a011834a6e82a5680131f7873e24deba3ced
 
 ## Profilo e guida
 
