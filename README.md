@@ -2,11 +2,15 @@
 
 Guida integrata per N.I.N.A. 3.2 x64 su Windows. **Sideral Guide** è il nome da scegliere in Attrezzatura. Il pannello in Imaging si chiama **Sideral Bridge Beta**.
 
-[Scarica Sideral Bridge Beta 0.2.0-beta.7](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.7/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.7) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
+[Scarica Sideral Bridge Beta 0.2.0-beta.8](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.8/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.8) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
 
-L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.7. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
+L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.8. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
 
-## Protezione della deriva nella beta.7
+## LIGHT adattive nella beta.8
+
+Ogni istruzione mantiene una copia indipendente del binning. Se N.I.N.A. mostra **Unknown Instruction** sulle LIGHT adattive successive alla prima, aggiorna a sequenza ferma, riavvia N.I.N.A. e riapri il JSON originale. Se hai già salvato le righe sconosciute, usa una copia integra. Le durate e le protezioni rimangono invariate.
+
+## Protezione della deriva
 
 Con **Protezione deriva** in **LIGHT adattiva** la durata impostata è il massimo. Il sequenziatore lo usa per calcolare la finestra del flip. La camera inizia a 120 s e sale a 300 s con due brevi buone e una compensazione confermata. Per 600 s richiede due 300 s buone già compensate. Una prova a 900 s richiede anche una 600 s recente con rapporto assi fino a 1,18 e margine sufficiente. In assenza di misure affidabili la modalità protetta rimane a 120 s.
 
@@ -26,7 +30,7 @@ La deriva conserva le misure valide dopo una pausa di autofocus fino a dieci min
 
 Senza la nuova opzione, **Sideral Guide · LIGHT adattiva** mantiene il comportamento precedente. Richiede Sideral Guide attiva e tre misure stabili dopo i trigger. Due pose lunghe con stelle allungate nella stessa direzione possono ridurre la durata a 300 s finché la forma torna regolare. Se mancano misure recenti, riparte da 600 s. Le istruzioni standard restano a durata fissa.
 
-SHA-256 del pacchetto verificato · 61f9c24a233908e0bbd626ec231306fa8f0e166c7a5841c0638cfd8d064c19c0
+SHA-256 del pacchetto verificato · 247f974ba7746cf75ac8a7abbdceaa279dac7e582d3d49517d93da32c1891f95
 
 ## Profilo e guida
 
