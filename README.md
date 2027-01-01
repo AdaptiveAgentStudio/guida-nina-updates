@@ -2,19 +2,25 @@
 
 Guida integrata per N.I.N.A. 3.2 x64 su Windows. **Sideral Guide** è il nome da scegliere in Attrezzatura. Il pannello in Imaging si chiama **Sideral Bridge Beta**.
 
-[Scarica Sideral Bridge Beta 0.2.0-beta.8](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.8/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.8) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
+[Scarica Sideral Bridge Beta 0.2.0-beta.9](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.9/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.9) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
 
-L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.8. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
+L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.9. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
 
-## LIGHT adattive nella beta.8
+## Continuità della guida nella beta.9
 
-Ogni istruzione mantiene una copia indipendente del binning. Se N.I.N.A. mostra **Unknown Instruction** sulle LIGHT adattive successive alla prima, aggiorna a sequenza ferma, riavvia N.I.N.A. e riapri il JSON originale. Se hai già salvato le righe sconosciute, usa una copia integra. Le durate e le protezioni rimangono invariate.
+Con la guida stabile il rinnovo del riferimento non interrompe più il flusso della camera. Prima della calibrazione automatica il plugin controlla se il precedente ritorno DEC è compatibile con la verifica rapida. Le LIGHT protette attendono la misura dello scatto. Dopo un autofocus con guida continua, una breve posa di controllo può riconfermare il campo e il livello da 600 s già raggiunto.
+
+La nuova opzione per le notti senza apertura richiede una sequenza abilitata, la conferma continua di tetto chiuso e montatura inattiva, il coperchio chiuso e l’attesa di un’ora. Dopo l’avvio della fase montatura serve sempre la conferma Home.
+
+## Caricamento delle LIGHT adattive
+
+Ogni istruzione mantiene una copia indipendente del binning. Se N.I.N.A. mostra **Unknown Instruction** sulle LIGHT adattive successive alla prima, aggiorna a sequenza ferma, riavvia N.I.N.A. e riapri il JSON originale. Se hai già salvato le righe sconosciute, usa una copia integra.
 
 ## Protezione della deriva
 
 Con **Protezione deriva** in **LIGHT adattiva** la durata impostata è il massimo. Il sequenziatore lo usa per calcolare la finestra del flip. La camera inizia a 120 s e sale a 300 s con due brevi buone e una compensazione confermata. Per 600 s richiede due 300 s buone già compensate. Una prova a 900 s richiede anche una 600 s recente con rapporto assi fino a 1,18 e margine sufficiente. In assenza di misure affidabili la modalità protetta rimane a 120 s.
 
-Configura prima la guida automatica con compensazione della deriva, DEC Auto, almeno tre stelle e dither sui due assi ogni due pose. Nel ciclo sequenziale di produzione inserisci **Rinnova riferimento deriva** subito prima di **Inizia autoguida**. A 9,8 px o con poco margine sul sensore può fermare la guida tra le pose. Il successivo avvio nativo riacquisisce e controlla la calibrazione. Il tetto rimane 12 px guida per acquisizione. Se mancano le condizioni per il rinnovo, la correzione può sospendersi fino al prossimo riaggancio. Segui il primo riaggancio e il flip.
+Configura prima la guida automatica con compensazione della deriva, DEC Auto, almeno tre stelle e dither sui due assi ogni due pose. Nel ciclo sequenziale di produzione inserisci **Rinnova riferimento deriva** subito prima di **Inizia autoguida**. A 9,8 px o con poco margine si controllano la LIGHT precedente, il campo e tre nuove misure stabili senza fermare la guida. Il percorso è limitato a 12 px guida per riferimento verificato. Il rinnovo si rinvia con misure incerte o in prossimità del flip. Al raggiungimento del limite la correzione si sospende fino al rinnovo e alla raccolta di nuove misure.
 
 ## Assestamento automatico
 
@@ -30,7 +36,7 @@ La deriva conserva le misure valide dopo una pausa di autofocus fino a dieci min
 
 Senza la nuova opzione, **Sideral Guide · LIGHT adattiva** mantiene il comportamento precedente. Richiede Sideral Guide attiva e tre misure stabili dopo i trigger. Due pose lunghe con stelle allungate nella stessa direzione possono ridurre la durata a 300 s finché la forma torna regolare. Se mancano misure recenti, riparte da 600 s. Le istruzioni standard restano a durata fissa.
 
-SHA-256 del pacchetto verificato · 247f974ba7746cf75ac8a7abbdceaa279dac7e582d3d49517d93da32c1891f95
+SHA-256 del pacchetto verificato · 968bdc3c37be3e10eb253dd3b3179e31b37db7167fd25ddefcf66bcffeb9ce80
 
 ## Profilo e guida
 
