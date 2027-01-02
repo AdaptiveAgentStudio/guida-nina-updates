@@ -2,9 +2,17 @@
 
 Guida integrata per N.I.N.A. 3.2 x64 su Windows. **Sideral Guide** è il nome da scegliere in Attrezzatura. Il pannello in Imaging si chiama **Sideral Bridge Beta**.
 
-[Scarica Sideral Bridge Beta 0.2.0-beta.9](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.9/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.9) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
+[Scarica Sideral Bridge Beta 0.2.0-beta.10](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/download/v0.2.0-beta.10/GuidaNinaBeta_Diagnostica.exe) · [Novità](https://github.com/AdaptiveAgentStudio/guida-nina-updates/releases/tag/v0.2.0-beta.10) · [Sideral Focus per la camera principale](https://github.com/AdaptiveAgentStudio/updates)
 
-L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.9. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
+L'eseguibile mantiene il nome delle versioni precedenti per gli aggiornamenti automatici. Usalo solo con la sequenza ferma. Per una nuova installazione scegli separatamente i due plug-in. Chi ha già il pacchetto combinato 4.x deve caricare prima Bridge 0.2.0.10. Con gli aggiornamenti automatici attivi e una copia riconosciuta, Bridge prepara Focus 5. Attendi la notifica, riavvia ancora N.I.N.A. e controlla le versioni prima della prima notte.
+
+## Continuità delle pose nella beta.10
+
+La guida verifica la geometria delle stelle già agganciate prima di aggiornarla fra le pose. Durante un recupero parziale attende la maggioranza dei riferimenti originali con impulsi sospesi. Se la conferma manca, conserva il blocco di protezione.
+
+Con deriva attiva e campo verificabile, dopo il fuoco il dither da profilo può attendere una LIGHT protetta da 120 s. Il dither viene recuperato alla successiva occasione utile, con controllo del meridiano e attesa della guida stabile. La durata da 600 s resta subordinata alla forma delle stelle e alla copertura della compensazione.
+
+I sensori Bayer usano una misura sui pixel nativi, con rapporto degli assi e FWHM. La diagnostica aggrega gli errori ToupTek sulla modalità di lettura e indica eventuali incompatibilità con il master della camera guida.
 
 ## Continuità della guida nella beta.9
 
@@ -36,7 +44,7 @@ La deriva conserva le misure valide dopo una pausa di autofocus fino a dieci min
 
 Senza la nuova opzione, **Sideral Guide · LIGHT adattiva** mantiene il comportamento precedente. Richiede Sideral Guide attiva e tre misure stabili dopo i trigger. Due pose lunghe con stelle allungate nella stessa direzione possono ridurre la durata a 300 s finché la forma torna regolare. Se mancano misure recenti, riparte da 600 s. Le istruzioni standard restano a durata fissa.
 
-SHA-256 del pacchetto verificato · 968bdc3c37be3e10eb253dd3b3179e31b37db7167fd25ddefcf66bcffeb9ce80
+SHA-256 del pacchetto verificato · 9c9f0e352918f2f9537d21ff03a4ea94259e86a710f108b50a614af66aadde53
 
 ## Profilo e guida
 
